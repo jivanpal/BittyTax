@@ -6,7 +6,6 @@
         <th align="left">Data Source</th>
         <th align="left">Date</th>
         <th align="right">Price ({{ config.ccy }})</th>
-        <th align="right">Price (BTC)</th>
     </tr>
     {% if tax_year in price_report %}
         {% for asset in price_report[tax_year]|sort %}
@@ -19,11 +18,6 @@
                         </td>
                         <td>{{ date|datefilter }}</td>
                         <td align="right">{{ price_report[tax_year][asset][date].price_ccy|valuefilter }}</td>
-                        {% if price_report[tax_year][asset][date].price_btc != none %}
-                            <td align="right">{{ price_report[tax_year][asset][date].price_btc|quantityfilter }}</td>
-                        {% else %}
-                            <td align="right">n/a</td>
-                        {% endif %}
                     </tr>
                 {% else %}
                     {% set price_missing.flag = true %}
@@ -34,7 +28,6 @@
                         <td align="right">
                             <i>Not available*</i>
                         </td>
-                        <td></td>
                     </tr>
                 {% endif %}
             {% endfor %}

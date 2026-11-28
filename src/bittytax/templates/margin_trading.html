@@ -1,6 +1,7 @@
+{% set margin = tax_report[tax_year]['MarginTrading'] %}
+{% if margin.contract_totals %}
 <h2>Margin Trading</h2>
 <p>These figures are NOT included in the Summary or Tax Estimate above.</p>
-{% set margin = tax_report[tax_year]['MarginTrading'] %}
 <table repeat="1" width="100%" class="asset-table">
     <tr>
         <th align="left">Wallet</th>
@@ -31,3 +32,4 @@
         <td align="right">{{ margin.totals['fee_rebates']|valuefilter }}</td>
     </tr>
 </table>
+{% endif %}

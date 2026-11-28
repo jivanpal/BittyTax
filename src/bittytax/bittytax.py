@@ -336,8 +336,8 @@ def _do_each_tax_year(
             else:
                 print(f"{WARNING} Tax year {year} is not supported")
 
-        if not summary_only:
-            tax.calculate_holdings(value_asset)
+    if not summary_only:
+        tax.calculate_holdings(value_asset)
 
 
 def _do_export(transaction_records: List[TransactionRecord]) -> None:

@@ -69,10 +69,10 @@
     </tr>
 </table>
 <h3>Summary</h3>
-<table width="{{ summary_width }}">
+<table>
     <tr>
-        <td>Number of disposals:</td>
-        <td align="right">{{ cgains.summary['disposals'] }}</td>
+        <td width="25%">Number of disposals:</td>
+        <td width="10%" align="right">{{ cgains.summary['disposals'] }}</td>
         <td></td>
     </tr>
     <tr>
@@ -102,13 +102,13 @@
 </table>
 {% if cgains.split_date %}
     <br>
-    <table width="{{ summary_width }}">
+    <table>
         <tr>
-            <td>Gains before {{ cgains.split_date|datefilter2 }}:</td>
+            <td width="25%">Gains before {{ cgains.split_date|datefilter2 }}:</td>
             {% if cgains.split_totals["gain_before"] >= 0 %}
-                <td align="right">{{ cgains.split_totals['gain_before']|valuefilter }}</td>
+                <td width="10%" align="right">{{ cgains.split_totals['gain_before']|valuefilter }}</td>
             {% else %}
-                <td align="right" class="red-font">{{ cgains.split_totals['gain_before']|valuefilter }}</td>
+                <td width="10%" align="right" class="red-font">{{ cgains.split_totals['gain_before']|valuefilter }}</td>
             {% endif %}
             <td></td>
         </tr>

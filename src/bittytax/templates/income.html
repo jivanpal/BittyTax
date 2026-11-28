@@ -1,5 +1,6 @@
-<h2>Income</h2>
 {% set income = tax_report[tax_year]['Income'] %}
+{% if income.assets or income.type_totals %}
+<h2>Income</h2>
 {% for asset in income.assets|sort %}
     {% set asset_totals = namespace(events=0, quantity=0, amount=0, fees=0) %}
     <table repeat="1" width="100%" class="asset-table">
@@ -74,3 +75,4 @@
         <td align="right">{{ income.totals['fees']|valuefilter }}</td>
     </tr>
 </table>
+{% endif %}
